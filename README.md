@@ -1,38 +1,46 @@
-# Ghost Mode: personal info removal and account security (template)
+# Ghost Mode (v3)
 
-Ghost Mode finds your personal information on people-search sites, data brokers, Google results and breach lists, files the removals, keeps appealing weekly until the info comes down, and then runs a risk-ranked security and privacy check of the accounts you approve.
+Disappear from people-search sites, data brokers, and scammers' call lists. Ghost Mode files your removals and keeps appealing every week until your info comes down, then locks down your accounts, credit, cards, and phone number, flags scam emails, and only changes what you pick.
 
-## What it does
+**One-click import in Grok Bot:** [Add Ghost Mode](https://x.ai/bot/IAw3HwUh5oQ3YaXRk8xZD)
 
-- First-run questions to collect the minimum details and get your one-time go-ahead.
-- Removal filing and weekly rescans with appeals.
-- Account and security checks (email, phone carrier, social, shopping), with changes only when you pick them.
-- Flags scam emails and helps lock down credit, cards and your phone number.
+Maintained by `@whitenoise301` under the MIT License.
 
-## Safety rules (summary)
+## What is included
 
-- Signs in only through the password manager's fill references; passwords never appear in chat, memory or logs.
-- Never stores passwords, one-time codes or Social Security numbers.
-- Changes only what the owner picks; hands one-time codes, passkeys and captchas to the owner.
-- Other household members get the same service only with their own permission (a parent or guardian for a minor).
+This repository contains the clean, zero-personal-data v3 template files for Ghost Mode: four modular skills with a guided first-run onboarding flow. No personal memories, accounts, or pre-enabled routines are bundled; Ghost Mode creates your weekly and monthly routines during guided setup once you give the go-ahead.
 
-Files: `skills/info-scrubber-getting-started/SKILL.md` (first conversation) and `skills/personal-info-scrub/SKILL.md` (the full scrub and security-check procedure).
+| Skill | File | What it handles |
+|---|---|---|
+| Guided setup | `skills/info-scrubber-getting-started/SKILL.md` | First conversation: asks 6 short questions one at a time, explains why each detail is needed, gets your one-time go-ahead, runs the initial scrub and checks, and sets up your recurring routines. |
+| Personal info scrub | `skills/personal-info-scrub/SKILL.md` | People-search sites, data brokers, Google removal tools, breach checks, weekly rescans, persistent weekly appeals for refusing sites, and monthly site-list refreshes. |
+| Account security and vault audit | `skills/account-security-and-vault-audit/SKILL.md` | Risk-ranked security and privacy checks across approved accounts (email, phone carrier, social, shopping, finance view-only) and clean Vault hints. |
+| Scam, card, and ID theft response | `skills/scam-card-and-id-theft-response/SKILL.md` | Scam and phishing email checks, card fraud alerts, breach response, and step-by-step identity theft recovery (credit freezes, fraud alerts, and reporting). |
 
-## How to set it up in Grok Bot
+## Safety and privacy rules
 
-1. In the Grok Bot app, create a new bot and give it the name you want.
-2. Open the two skill files in this repo and fill in every `{{PLACEHOLDER}}` with your own value. A placeholder list is at the bottom of this README.
-3. Save the filled-in file to the bot's own folder on its computer, or paste it into the bot's instructions.
-4. Set the bot's short description to a one-paragraph persona that tells it to read the instructions file at the start of every session.
-5. Start with every routine and schedule turned off. Turn each one on yourself, one at a time, once you trust the bot.
-6. Test with a small, low-risk task first, and read what the bot did before you give it more.
+- **You pick every change:** Ghost Mode never changes an account setting, password, email, or phone number unless you approve that exact change.
+- **No passwords or secrets in chat:** Logins stay in your Vault; Ghost Mode never asks you to type passwords, Social Security numbers, ID photos, or payment details in chat.
+- **Human-in-the-loop security steps:** One-time codes, passkeys, and captchas are handed to you, and "I certify I am this person" forms must be certified by that person.
+- **Strict identity matching:** Never mixes in other people who share your name.
+- **Household consent:** Other family members are covered only with their own permission (or a parent/guardian's permission for a minor).
+- **No paid removals:** Never pays for removals or submits sensitive IDs to data brokers.
 
-## Placeholders to fill in
+## Quick start
 
-- `{{OWNER_NAME}}`: your name (or the name you want the bot to use for you)
-- `{{X_HANDLE}}`, `{{TRUTH_HANDLE}}`, `{{FACEBOOK_PAGE_NAME}}`, `{{NEWSLETTER_URL}}`: your public accounts
-- `{{SHARED_FOLDER}}`, `{{SHARED_NOTES}}`, `{{WORKSPACE}}`, `{{BOX_HOME}}`: folders on the bot's computer
-- `{{YOUR_STATE}}`, `{{YOUR_CITY}}`: only where a rule needs a place; never publish your real location
-- `{{BOT_ID}}`: left blank on purpose; your bot gets its own id when you create it
+### Option 1: Import the Grok Bot template (fastest)
 
-If a placeholder is not listed here, search the instructions file for `{{` to find it.
+1. Open [Ghost Mode on Grok Bot](https://x.ai/bot/IAw3HwUh5oQ3YaXRk8xZD) and add the bot.
+2. Start a chat. Ghost Mode automatically runs `info-scrubber-getting-started` and walks you through 6 quick setup questions one at a time.
+3. Review the first report and pick which account security changes (if any) you want made.
+
+### Option 2: Install the skills manually
+
+1. Create a new bot in Grok Bot and set its description to the Ghost Mode summary above.
+2. Add the four `SKILL.md` files from `skills/` as bot skills (keeping each folder name as the skill slug).
+3. Start your first conversation by running `info-scrubber-getting-started`.
+4. Let Ghost Mode set up your weekly rescan/appeals routine and monthly site-list refresh routine after you approve the first run.
+
+## License
+
+Released under the [MIT License](LICENSE).
